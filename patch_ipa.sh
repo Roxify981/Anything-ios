@@ -35,6 +35,8 @@ echo "    app: $(basename "$APP")  executable: $EXE_NAME"
 echo "==> 4/5 injecting"
 mkdir -p "$APP/Frameworks"
 cp "$WORK/AmongMenu.dylib" "$APP/Frameworks/AmongMenu.dylib"
+python3 -m venv .venv
+source .venv/bin/activate
 python3 -m pip install --quiet --disable-pip-version-check lief
 python3 "$HERE/inject.py" "$APP/$EXE_NAME" "@executable_path/Frameworks/AmongMenu.dylib"
 
