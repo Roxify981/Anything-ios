@@ -20,7 +20,7 @@ if [ $# -eq 1 ]; then cp "$1" "$WORK/app.ipa"; else cat "$@" > "$WORK/app.ipa"; 
 echo "==> 2/5 building AmongMenu.dylib"
 xcrun --sdk iphoneos clang++ -arch arm64 -std=c++17 -O2 \
   -miphoneos-version-min=14.0 -fobjc-arc -dynamiclib \
-  -framework UIKit -framework Foundation -framework QuartzCore \
+  -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics \
   -install_name @executable_path/Frameworks/AmongMenu.dylib \
   "$HERE/src/features.cpp" "$HERE/src/Menu.mm" -o "$WORK/AmongMenu.dylib"
 codesign -f -s - "$WORK/AmongMenu.dylib" 2>/dev/null || true
