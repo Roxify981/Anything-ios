@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       ipa_urls:
-        description: "https://www.dropbox.com/scl/fi/jicw31v4xxkjnr5apdkg3/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part1?rlkey=u3ggbp2ijbejwtaghsmkcpdqc&st=hbfztwos&dl=1 https://www.dropbox.com/scl/fi/e3j41xflytu4x4i62rmtd/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part2?rlkey=vuyz1v3tu3ohepjzc6sp48k60&st=tcky4no1&dl=1 https://www.dropbox.com/scl/fi/8v43fs62bjhvvzsnv6at8/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part3?rlkey=0aa5kdtlau21b3wvbv754vsdg&st=he5u4x4y&dl=1"
+        description: "enter *la file links*"
         required: true
 
 jobs:
@@ -14,10 +14,23 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Download input
+        shell: bash
+        env:
+          IPA_URLS: ${{ inputs.ipa_urls }}
         run: |
-          i=0
-          for u in ${{ github.event.inputs.ipa_urls }}; do
-            i=$((i+1)); curl -fL -o "in.part$i" "$u"
+          set -euo pipefail
+          read -r -a urls <<< "$IPA_URLS"
+
+          if [ "${#urls[@]}" -ne 3 ]; then
+            echo "Expected exactly 3 URLs"
+            exit 1
+          fi
+
+          for i in 0 1 2; do
+            n=$((i + 1))
+            echo "Downloading part $n"
+            curl -fL --retry 3 \
+          -o "in.part$n" -- "${urls[$i]}"
           done
           ls -la in.part*
 
