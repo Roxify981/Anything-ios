@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       ipa_urls:
-        description: "Direct URL(s) of the IPA or its parts, space separated, in order"
+        description: "https://www.dropbox.com/scl/fi/jicw31v4xxkjnr5apdkg3/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part1?rlkey=u3ggbp2ijbejwtaghsmkcpdqc&st=hbfztwos&dl=1 https://www.dropbox.com/scl/fi/e3j41xflytu4x4i62rmtd/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part2?rlkey=vuyz1v3tu3ohepjzc6sp48k60&st=tcky4no1&dl=1 https://www.dropbox.com/scl/fi/8v43fs62bjhvvzsnv6at8/639B463F-493F-44DD-9A4C-0F22A2B18832-decrypted.ipa.part3?rlkey=0aa5kdtlau21b3wvbv754vsdg&st=he5u4x4y&dl=1"
         required: true
 
 jobs:
